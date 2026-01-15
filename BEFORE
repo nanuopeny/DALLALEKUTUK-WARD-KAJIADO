@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dallalekutuk Ward</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; background:#f4f9f4; margin:0 }
+header { background:#2e8b57; color:white; padding:20px; text-align:center }
+section { padding:20px; max-width:800px; margin:auto }
+form input, select, textarea, button {
+  width:100%; padding:10px; margin-top:10px;
+}
+button { background:#2e8b57; color:white; border:none }
+footer { background:#2e8b57; color:white; text-align:center; padding:15px }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Dallalekutuk Ward</h1>
+  <p>Unity • Development • Transparency</p>
+</header>
+
+<section>
+  <h2>Report a Community Issue</h2>
+
+  <form action="report.php" method="POST">
+    <select name="issue_type" required>
+      <option value="">Select Issue</option>
+      <option>Water</option>
+      <option>Road</option>
+      <option>Garbage</option>
+      <option>Health</option>
+    </select>
+
+    <input type="text" name="location" placeholder="Location" required>
+
+    <textarea name="description" placeholder="Describe the issue" required></textarea>
+
+    <input type="email" name="email" placeholder="Your Email (optional)">
+
+    <button type="submit">Submit Issue</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2026 Dallalekutuk Ward
+</footer>
+
+</body>
+</html>
