@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dallalekutuk Ward Website</title>
+<!-- Google Fonts for clean typography -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" />
+<style>
+  /* Reset some default styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f9f4;
+    color: #333;
+  }
+
+  /* Navigation styles */
+  nav {
+    position: sticky;
+    top: 0;
+    background-color: #2e8b57;
+    padding: 1rem;
+    z-index: 1000;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+  }
+
+  nav li {
+    margin: 0 1rem;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* Hero section */
+  .hero {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.4&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    background-color: rgba(46, 139, 87, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 2;
+  }
+
+  /* Floating images with animation */
+  .floating-img {
+    position: absolute;
+    opacity: 0.8;
+    animation: float 6s ease-in-out infinite;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  /* Specific positioning and size for images with different delays for a lively effect */
+  .majority {
+    top: 10%;
+    left: 5%;
+    width: 500px; /* made bigger */
+    animation-delay: 0s;
+  }
+
+  .speaker {
+    top: 10%;
+    right: 5%;
+    width: 300px; /* made bigger */
+    animation-delay: 2s;
+  }
+
+  .pilot {
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px; /* made bigger */
+    animation-delay: 4s;
+  }
+
+  /* Main content container */
+  .container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 20px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 3rem;
+  }
+
+  h2 {
+    color: #2e8b57;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #2e8b57;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  /* News & Announcements */
+  .news {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .news-item {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .gallery img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s;
+  }
+
+  .gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Footer */
+  footer {
+    background-color: #2e8b57;
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 0;
+  }
+
+  /* Button styles */
+  button {
+    background-color: #2e8b57;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  button:hover {
+    background-color: #246b45;
+  }
+
+  /* Additional styles for feedback form */
+  .feedback-form {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 20px;
+    background-color: #e0f2f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .feedback-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  .feedback-form select, .feedback-form button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contacts">Contacts</a></li>
+    <li><a href="#polling-stations">Polling stations</a></li>
+  </ul>
+</nav>
+
+<!-- Hero section with floating images -->
+<section class="hero" id="home">
+  <h1>Welcome to Dallalekutuk Ward</h1>
+  <img src="majority.jpg" alt="Majority" class="floating-img majority" />
+  <img src="speaker.jpg" alt="Speaker" class="floating-img speaker" />
+  <img src="pilot.jpg" alt="Pilot" class="floating-img pilot" />
+</section>
+
+<!-- About Section -->
+<section class="container" id="about">
+  <h2>About Dallalekutuk</h2>
+  <p>Dallalekutuk Ward is a vibrant community in Kajiado County dedicated to development, culture, and unity. Our website aims to keep residents informed, engaged, and connected.</p>
+</section>
+
+<!-- Services Section -->
+<section class="container" id="services">
+  <h2>Our Services</h2>
+  <ul>
+    <li>Water & Sanitation</li>
+    <li>Health & Education</li>
+    <li>Road Maintenance</li>
+    <li>Land & Property</li>
+    <li>Community Projects</li>
+  </ul>
+</section>
+
+<!-- News & Announcements -->
+<section class="container" id="news">
+  <h2>Latest News & Announcements</h2>
+  <div class="news">
+    <div class="news-item">
+      <h3>Community Clean-up Day</h3>
+      <p>Join us this Saturday for a community clean-up initiative at the local park.</p>
+    </div>
+    <div class="news-item">
+      <h3>New Water Supply Project</h3>
+      <p>The ward is launching a new water supply project to improve access for all residents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects & Development -->
+<section class="container" id="projects">
+  <h2>Development Projects</h2>
+  <p>We are committed to improving our community through various ongoing projects. Stay tuned for updates!</p>
+  <div class="gallery">
+    <img src="water.jpg" alt="Water project" />
+    <img src="hospital.jpg" alt="hospital project" />
+    <img src="people.jpg" alt="leaders at work project" />
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="Project 2" />
+  </div>
+</section>
+
+<!-- Contact & Feedback -->
+<section class="container" id="contacts">
+  <h2>Contact Us</h2>
+  <p>Ward Office: +254 700 123 456</p>
+  <p>Email: info@dallalekutuk.co.ke</p>
+  
+  <!-- Feedback form -->
+  <div class="feedback-form">
+    <form id="feedbackForm" onsubmit="return validateForm()">
+      <label for="pollingStation">Select your polling station (required):</label>
+      <select id="pollingStation" name="pollingStation" required>
+        <option value="">--Select your polling station--</option>
+        <option value="A.I.C Girls' Boarding School">A.I.C Girls' Boarding School</option>
+        <option value="Alhuda Muslim Primary School">Alhuda Muslim Primary School</option>
+        <option value="Eiti Primary School">Eiti Primary School</option>
+        <option value="Enkasurai Primary School">Enkasurai Primary School</option>
+        <option value="Enkorika Primary School">Enkorika Primary School</option>
+        <option value="Enyonyorr Primary School">Enyonyorr Primary School</option>
+        <option value="Ilkeremisho Primary School">Ilkeremisho Primary School</option>
+        <option value="Iltareto Primary School">Iltareto Primary School</option>
+        <option value="Impiro Primary School">Impiro Primary School</option>
+        <option value="Inkinyie Primary School">Inkinyie Primary School</option>
+        <option value="Inkuseron Primary School">Inkuseron Primary School</option>
+        <option value="Isajiloni Primary School">Isajiloni Primary School</option>
+        <option value="Iseuri Primary School">Iseuri Primary School</option>
+        <option value="Malilima Primary School">Malilima Primary School</option>
+        <option value="Nadungoro Nursery School">Nadungoro Nursery School</option>
+        <option value="Nailumpe Primary School">Nailumpe Primary School</option>
+        <option value="Olenarau Primary School">Olenarau Primary School</option>
+        <option value="Olgos Primary School">Olgos Primary School</option>
+        <option value="Olobelibel Primary School">Olobelibel Primary School</option>
+        <option value="Oloomunyi Primary School">Oloomunyi Primary School</option>
+        <option value="Oloontulugum Primary School">Oloontulugum Primary School</option>
+        <option value="Olopurupurana Nursery School">Olopurupurana Nursery School</option>
+        <option value="Orinie Primary School">Orinie Primary School</option>
+        <option value="Saina Primary School">Saina Primary School</option>
+      </select>
+      
+      <button type="submit">Send Feedback</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Dallalekutuk Ward. All rights reserved.</p>
+</footer>
+
+<!-- JavaScript for polling stations toggle -->
+<script>
+  document.querySelector('.polling-container').addEventListener('click', function() {
+    const pollSection = document.getElementById('polling-stations');
+    if (pollSection.style.display === 'none') {
+      pollSection.style.display = 'block';
+    } else {
+      pollSection.style.display = 'none';
+    }
+  });
+
+  // Validate feedback form
+  function validateForm() {
+    const select = document.getElementById('pollingStation');
+    if (select.value === "") {
+      alert("Please select your polling station before submitting feedback.");
+      return false; // prevent form submission
+    }
+    alert("Thank you for your feedback!");
+    return false; // prevent actual submission for demo purposes
+  }
+</script>
+
+</body>
+</html>
